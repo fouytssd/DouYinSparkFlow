@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   keepalive:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     environment: user-data
     steps:
