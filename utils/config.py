@@ -85,11 +85,24 @@ def get_userData():
         if not unique_id:
             logger.warning(f"{username} 的任务  缺少 unique_id 字段，已跳过")
             continue
-            cookies_str = json.dumps(json.loads(os.getenv("USER_DATA", "{}")).get("cookies", []))
+                    # 强制读取 USER_DATA 中的 cookies
+        user_data_str = os.getenv("USER_DATA", "{}")
+        try:
+            user_data = json.loads(user_data_str)
+            cookies_str = json.dumps(user_data.get("cookies", []))
+        except Exception:
+            cookies_str = ""
+            
+        if not cookies_str or cookies_str == "[]":
+            logger.warning(
+                f"{username} 的任务 缺少 USER_DATA 中的 cookies，已跳过"
+            )
+            continue
+
         try:
             cookies = json.loads(cookies_str)
         except json.JSONDecodeError:
-            logger.warning(f"{username} 的任务 {cookies_key} 格式不正确，已跳过")
+            logger.warning(f"{username} 的任务 cookies 格式不正确，已跳过")
             continue
 
         userData.append(
